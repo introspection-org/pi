@@ -1698,6 +1698,14 @@ pi.on("session_start", async (_event, ctx) => {
 });
 ```
 
+
+### pi.appendUsage(kind, provider, model, usage, note?)
+
+Record model usage that the session's own messages do not carry, such as a subagent's run in its own session. The entry does NOT participate in LLM context, but the session's totals and the footer's cost count it. `kind` names where it came from; core uses `"cache_warm"`, whose entries the transcript shows as notices. Other kinds are not shown in the transcript.
+
+```typescript
+pi.appendUsage("subagent", message.provider, message.model, message.usage, "explorer");
+```
 ### pi.setSessionName(name)
 
 Set the session display name (shown in session selector instead of first message).
