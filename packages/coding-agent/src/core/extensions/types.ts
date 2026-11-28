@@ -1803,6 +1803,12 @@ export interface ExtensionAPI {
 	/** Append a custom entry to the session for state persistence (not sent to LLM). */
 	appendEntry<T = unknown>(customType: string, data?: T): void;
 
+	/**
+	 * Record model usage the session's own messages do not carry, such as a subagent's, so session
+	 * totals and the footer include it (not sent to LLM). `kind` names the source; core uses "cache_warm".
+	 */
+	appendUsage(kind: string, provider: string, model: string, usage: Usage, note?: string): void;
+
 	// =========================================================================
 	// Session Metadata
 	// =========================================================================
@@ -2169,6 +2175,8 @@ export type SendUserMessageHandler = (
 
 export type AppendEntryHandler = <T = unknown>(customType: string, data?: T) => void;
 
+export type AppendUsageHandler = (kind: string, provider: string, model: string, usage: Usage, note?: string) => void;
+
 export type SetSessionNameHandler = (name: string) => void;
 
 export type GetSessionNameHandler = () => string | undefined;
@@ -2252,6 +2260,7 @@ export interface ExtensionActions {
 	sendMessage: SendMessageHandler;
 	sendUserMessage: SendUserMessageHandler;
 	appendEntry: AppendEntryHandler;
+	appendUsage: AppendUsageHandler;
 	setSessionName: SetSessionNameHandler;
 	getSessionName: GetSessionNameHandler;
 	setLabel: SetLabelHandler;

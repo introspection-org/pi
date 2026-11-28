@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### New Features
+
+- Added `pi.appendUsage()` so an extension can record model usage the session's own messages do not carry, such as a subagent's, and have the session's totals and the footer count it.
+
 ### Fixed
 
 - Fixed WSL detection in terminals that start the shell without the WSL environment variables (for example from a systemd user service): the Windows keybinding defaults (`alt+v` image paste, `ctrl+q` follow-up) and the footer's branch polling for repos under `/mnt/<drive>` now apply there too, because all WSL checks share one detection that falls back to `/proc/version`.

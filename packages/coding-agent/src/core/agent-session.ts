@@ -3581,6 +3581,12 @@ export class AgentSession {
 						this._emit({ type: "entry_appended", entry });
 					}
 				},
+				appendUsage: (kind, provider, model, usage, note) => {
+					this._emit({
+						type: "entry_appended",
+						entry: this.sessionManager.appendUsage(kind, provider, model, usage, note),
+					});
+				},
 				setSessionName: (name) => {
 					this.setSessionName(name);
 				},
