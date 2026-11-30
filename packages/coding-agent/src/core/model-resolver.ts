@@ -43,6 +43,7 @@ export const defaultModelPerProvider: Partial<Record<KnownProvider, string>> = {
 	"moonshotai-cn": "kimi-k2.7-code",
 	huggingface: "moonshotai/Kimi-K2.7-Code",
 	fireworks: "accounts/fireworks/models/kimi-k3",
+	tinker: "thinkingmachines/Inkling-2-Mini",
 	together: "moonshotai/Kimi-K3",
 	baseten: "zai-org/GLM-5.3",
 	opencode: "kimi-k2.7-code",

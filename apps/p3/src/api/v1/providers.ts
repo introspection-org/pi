@@ -24,6 +24,7 @@ const BUILT_IN: Readonly<Record<string, () => Promise<Provider>>> = {
 		(await import("@earendil-works/pi-ai/providers/cloudflare-workers-ai")).cloudflareWorkersAIProvider(),
 	deepseek: async () => (await import("@earendil-works/pi-ai/providers/deepseek")).deepseekProvider(),
 	fireworks: async () => (await import("@earendil-works/pi-ai/providers/fireworks")).fireworksProvider(),
+	tinker: async () => (await import("@earendil-works/pi-ai/providers/tinker")).tinkerProvider(),
 	"github-copilot": async () =>
 		(await import("@earendil-works/pi-ai/providers/github-copilot")).githubCopilotProvider(),
 	google: async () => (await import("@earendil-works/pi-ai/providers/google")).googleProvider(),

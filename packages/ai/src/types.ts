@@ -118,6 +118,7 @@ export type KnownProvider =
 	| "moonshotai-cn"
 	| "huggingface"
 	| "fireworks"
+	| "tinker"
 	| "together"
 	| "baseten"
 	| "opencode"

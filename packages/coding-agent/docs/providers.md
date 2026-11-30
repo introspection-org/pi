@@ -50,6 +50,7 @@ This table covers providers with a single primary API-key variable. Providers th
 | TypeSafe ([decision models](models.md#use-decision-models)) | `TYPESAFE_API_KEY` |
 | Hugging Face | `HF_TOKEN` |
 | Fireworks | `FIREWORKS_API_KEY` |
+| Tinker | `TINKER_API_KEY` |
 | Together AI | `TOGETHER_API_KEY` |
 | Baseten | `BASETEN_API_KEY` |
 | Kimi For Coding | `KIMI_API_KEY` |
@@ -134,6 +135,30 @@ Regional endpoints filter models to their region. To use one, set the base URL i
 ```
 
 If the base URL rejects the key at `/models/user` or does not have that endpoint, for example a proxy configured as the OpenRouter base URL, Pi lists every OpenRouter model.
+
+### Tinker
+
+Authenticate with `/login tinker` or `TINKER_API_KEY`. Pi lists Thinking Machines' Inkling base models. A fine-tuned checkpoint is a sampler path; add it as a model in [`models.json`](models.md#configure-a-compatible-endpoint), which takes Tinker's base URL and API:
+
+```json
+{
+  "providers": {
+    "tinker": {
+      "models": [
+        {
+          "id": "tinker://<run-id>:train:0/sampler_weights/final",
+          "name": "My Inkling checkpoint",
+          "reasoning": true,
+          "thinkingLevelMap": { "off": "none", "xhigh": "xhigh", "max": "max" },
+          "input": ["text", "image"],
+          "contextWindow": 65536,
+          "compat": { "supportsStore": false }
+        }
+      ]
+    }
+  }
+}
+```
 
 ### Azure OpenAI
 
