@@ -34,6 +34,7 @@ import qwenTokenPlanCn from "./qwen-token-plan-cn.ts";
 import qwenTokenPlanIndividual from "./qwen-token-plan-individual.ts";
 import qwenTokenPlanIndividualCn from "./qwen-token-plan-individual-cn.ts";
 import radius from "./radius.ts";
+import tinker from "./tinker.ts";
 import together from "./together.ts";
 import typesafe from "./typesafe.ts";
 import vercelAiGateway from "./vercel-ai-gateway.ts";
@@ -79,6 +80,7 @@ export const PROVIDERS: readonly ProviderDefinition[] = [
 	qwenTokenPlanIndividualCn,
 	qwenTokenPlan,
 	radius,
+	tinker,
 	together,
 	typesafe,
 	vercelAiGateway,

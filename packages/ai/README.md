@@ -91,6 +91,7 @@ Unified LLM API with provider collections, automatic auth resolution, token and 
 - **OpenCode Zen**
 - **OpenCode Go**
 - **Fireworks** (uses OpenAI- and Anthropic-compatible APIs)
+- **Tinker** (Thinking Machines; base models and fine-tuned `tinker://` checkpoints, uses OpenAI-compatible API)
 - **Kimi For Coding** (Moonshot AI subscription endpoint, uses Anthropic-compatible API)
 - **Meta** (Model API, uses OpenAI Responses-compatible API)
 - **Qwen Token Plan** (separate Team and Individual providers, each with a China provider)
@@ -508,6 +509,7 @@ Built-in providers resolve these env vars (Node.js; in browsers pass `apiKey` ex
 | Cloudflare Workers AI | `CLOUDFLARE_API_KEY` + `CLOUDFLARE_ACCOUNT_ID` |
 | xAI | `XAI_API_KEY` |
 | Fireworks | `FIREWORKS_API_KEY` |
+| Tinker | `TINKER_API_KEY` |
 | Together AI | `TOGETHER_API_KEY` |
 | Baseten | `BASETEN_API_KEY` |
 | OpenRouter | `OPENROUTER_API_KEY` |
