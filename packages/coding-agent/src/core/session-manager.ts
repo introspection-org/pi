@@ -567,6 +567,30 @@ export function buildSessionProjection(
 					: projectContextEntry(sourceEntry, edits.get(sourceEntry.id)),
 		}),
 	);
+	// A context edit that omits or replaces an assistant message can take tool calls out of it;
+	// their results must go too, or the request carries results without calls.
+	const removedCalls = new Set<string>();
+	for (const projected of projectedEntries) {
+		const source = projected.sourceEntry;
+		if (source.type !== "message" || source.message.role !== "assistant" || !edits.has(source.id)) continue;
+		const kept = new Set(
+			projected.messages.flatMap((message) =>
+				message.role === "assistant"
+					? message.content.flatMap((part) => (part.type === "toolCall" ? [part.id] : []))
+					: [],
+			),
+		);
+		for (const part of source.message.content) {
+			if (part.type === "toolCall" && !kept.has(part.id)) removedCalls.add(part.id);
+		}
+	}
+	if (removedCalls.size > 0) {
+		for (const projected of projectedEntries) {
+			projected.messages = projected.messages.filter(
+				(message) => message.role !== "toolResult" || !removedCalls.has(message.toolCallId),
+			);
+		}
+	}
 	return {
 		entries: projectedEntries,
 		messages: projectedEntries.flatMap((entry) => entry.messages),
